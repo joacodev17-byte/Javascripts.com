@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Aplicación Interactiva</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <h1>JOACODEV17</h1>
+    <p>Calculadora, lista de tareas y galería de imágenes</p>
+  </header>
+
+  <nav class="navegacion" aria-label="Navegación principal">
+    <ul>
+      <li><a href="#calculadora">Calculadora</a></li>
+      <li><a href="#tareas">Lista de Tareas</a></li>
+      <li><a href="#galeria">Galería</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+  
+    <section id="calculadora" class="seccion">
+      <h2>Calculadora Básica</h2>
+      <div class="calculadora">
+        <input type="text" id="pantalla" class="pantalla" value="0" readonly aria-label="Pantalla de la calculadora">
+        <div class="teclas">
+          <button class="tecla tecla-accion" data-accion="limpiar">C</button>
+          <button class="tecla tecla-accion" data-accion="borrar">⌫</button>
+          <button class="tecla tecla-operador" data-operador="/">÷</button>
+          <button class="tecla tecla-operador" data-operador="*">×</button>
+
+          <button class="tecla" data-numero="7">7</button>
+          <button class="tecla" data-numero="8">8</button>
+          <button class="tecla" data-numero="9">9</button>
+          <button class="tecla tecla-operador" data-operador="-">−</button>
+
+          <button class="tecla" data-numero="4">4</button>
+          <button class="tecla" data-numero="5">5</button>
+          <button class="tecla" data-numero="6">6</button>
+          <button class="tecla tecla-operador" data-operador="+">+</button>
+
+          <button class="tecla" data-numero="1">1</button>
+          <button class="tecla" data-numero="2">2</button>
+          <button class="tecla" data-numero="3">3</button>
+          <button class="tecla tecla-igual" data-accion="igual">=</button>
+
+          <button class="tecla tecla-cero" data-numero="0">0</button>
+          <button class="tecla" data-accion="punto">.</button>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="tareas" class="seccion">
+      <h2>Lista de Tareas</h2>
+      <form id="formTarea" class="form-tarea">
+        <label for="inputTarea" class="oculto">Nueva tarea</label>
+        <input type="text" id="inputTarea" placeholder="Escribí una nueva tarea..." autocomplete="off">
+        <button type="submit" class="btn-agregar">Agregar</button>
+      </form>
+      <p id="mensajeTareas" class="mensaje"></p>
+      <ul id="listaTareas" class="lista-tareas"></ul>
+      <p id="contadorTareas" class="contador"></p>
+    </section>
+
+    <section id="galeria" class="seccion">
+      <h2>Galería de Imágenes</h2>
+      <figure class="galeria-principal">
+        <img id="imagenPrincipal" src="img/montaña.svg" alt="Imagen principal">
+        <figcaption id="descripcionImagen"></figcaption>
+      </figure>
+      <div id="miniaturas" class="miniaturas"></div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>JOACODEV17</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

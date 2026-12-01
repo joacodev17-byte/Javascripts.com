@@ -1,0 +1,363 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --azul: #2563eb;
+  --azul-oscuro: #1e3a8a;
+  --gris-claro: #f1f5f9;
+  --gris: #cbd5e1;
+  --texto: #1e293b;
+  --verde: #16a34a;
+  --rojo: #dc2626;
+  --naranja: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--gris-claro);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.encabezado {
+  background: linear-gradient(135deg, var(--azul), var(--azul-oscuro));
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.encabezado p {
+  opacity: 0.85;
+  margin-top: 0.3rem;
+}
+
+.navegacion {
+  background: var(--azul-oscuro);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navegacion ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.navegacion a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 0.9rem 1.5rem;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.navegacion a:hover {
+  background: var(--naranja);
+  color: var(--azul-oscuro);
+}
+
+/* ===== Secciones ===== */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.seccion {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  scroll-margin-top: 60px;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.seccion:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.seccion h2 {
+  color: var(--azul-oscuro);
+  margin-bottom: 1rem;
+  border-bottom: 3px solid var(--azul);
+  padding-bottom: 0.4rem;
+}
+
+/* ===== Calculadora ===== */
+.calculadora {
+  max-width: 320px;
+  margin: 0 auto;
+  background: #0f172a;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.pantalla {
+  width: 100%;
+  background: #1e293b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 2rem;
+  text-align: right;
+  padding: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.teclas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.tecla {
+  font-size: 1.2rem;
+  padding: 0.9rem 0;
+  border: none;
+  border-radius: 8px;
+  background: #334155;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.tecla:hover {
+  background: #475569;
+}
+
+.tecla:active {
+  transform: scale(0.93);
+}
+
+.tecla-operador {
+  background: var(--naranja);
+  color: #0f172a;
+}
+
+.tecla-operador:hover {
+  background: #fbbf24;
+}
+
+.tecla-accion {
+  background: var(--rojo);
+}
+
+.tecla-accion:hover {
+  background: #ef4444;
+}
+
+.tecla-igual {
+  background: var(--verde);
+  grid-row: span 2;
+}
+
+.tecla-igual:hover {
+  background: #22c55e;
+}
+
+.tecla-cero {
+  grid-column: span 2;
+}
+
+.form-tarea {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.form-tarea input {
+  flex: 1;
+  padding: 0.7rem;
+  border: 2px solid var(--gris);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-tarea input:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.btn-agregar {
+  background: var(--azul);
+  color: white;
+  border: none;
+  padding: 0 1.4rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-agregar:hover {
+  background: var(--azul-oscuro);
+  transform: translateY(-2px);
+}
+
+.mensaje {
+  color: var(--rojo);
+  min-height: 1.5rem;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.lista-tareas {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.5rem;
+  background: var(--gris-claro);
+  border-radius: 8px;
+  border-left: 5px solid var(--azul);
+  transition: background 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  animation: aparecer 0.3s ease;
+}
+
+.tarea:hover {
+  background: #e2e8f0;
+  transform: translateX(4px);
+}
+
+.tarea.completada {
+  border-left-color: var(--verde);
+  opacity: 0.7;
+}
+
+.tarea.completada .texto-tarea {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.tarea input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  cursor: pointer;
+}
+
+.texto-tarea {
+  flex: 1;
+  word-break: break-word;
+}
+
+.btn-eliminar {
+  background: var(--rojo);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-eliminar:hover {
+  background: #991b1b;
+  transform: scale(1.08);
+}
+
+.contador {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Galería ===== */
+.galeria-principal {
+  text-align: center;
+}
+
+.galeria-principal img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.3s ease;
+}
+
+.galeria-principal img.cambiando {
+  opacity: 0;
+}
+
+.galeria-principal figcaption {
+  margin-top: 0.6rem;
+  font-style: italic;
+  color: #475569;
+}
+
+.miniaturas {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.miniaturas img {
+  width: 90px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: transform 0.3s ease, opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.miniaturas img:hover {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+.miniaturas img.activa {
+  border-color: var(--naranja);
+  opacity: 1;
+}
+
+
+.pie {
+  background: var(--azul-oscuro);
+  color: white;
+  text-align: center;
+  padding: 1.2rem;
+  margin-top: 2rem;
+}
+
+.oculto {
+  position: absolute;
+  left: -9999px;
+}
+
+@media (max-width: 500px) {
+  .navegacion a {
+    padding: 0.7rem 0.9rem;
+  }
+}
